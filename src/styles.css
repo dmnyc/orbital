@@ -1,0 +1,370 @@
+/**
+ * Orbital stylesheet.
+ *
+ * Plain CSS with custom properties, deliberately: of the four consuming apps
+ * one has no Tailwind at all, and two are on incompatible Tailwind majors
+ * (v3 vs v4). Utility classes or a preset could not serve all of them, and a
+ * shadcn dependency would serve exactly one.
+ *
+ * Skinning is token overrides. Structure, behavior and copy stay identical
+ * across apps; brand does not.
+ *
+ *   .orbital {
+ *     --orbital-accent: #39ff14;
+ *     --orbital-radius: 12px;
+ *   }
+ *
+ * Every rule is scoped under .orbital, so importing this cannot leak into an
+ * app's own styles. Specificity is kept to a single class wherever possible so
+ * app overrides win without !important.
+ */
+
+.orbital {
+  /* --- palette --- */
+  --orbital-bg: #111827;
+  --orbital-surface: #1f2937;
+  --orbital-surface-hover: #374151;
+  --orbital-border: #374151;
+  --orbital-text: #f3f4f6;
+  --orbital-text-muted: #9ca3af;
+  --orbital-accent: #22c55e;
+  --orbital-accent-text: #052e16;
+  --orbital-danger: #ef4444;
+  --orbital-danger-bg: rgba(239, 68, 68, 0.12);
+  --orbital-warning: #f59e0b;
+  --orbital-warning-bg: rgba(245, 158, 11, 0.12);
+
+  /* --- shape --- */
+  --orbital-radius: 10px;
+  --orbital-radius-sm: 6px;
+  --orbital-border-width: 1px;
+  --orbital-gap: 0.75rem;
+  --orbital-pad: 1rem;
+
+  /* --- type --- */
+  --orbital-font: inherit;
+  --orbital-font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --orbital-text-size: 0.9375rem;
+  --orbital-text-size-sm: 0.8125rem;
+
+  /* --- motion --- */
+  --orbital-transition: 150ms ease;
+
+  color: var(--orbital-text);
+  font-family: var(--orbital-font);
+  font-size: var(--orbital-text-size);
+}
+
+/* Respect an app that already declares a light scheme. */
+@media (prefers-color-scheme: light) {
+  .orbital:not(.orbital--force-dark) {
+    --orbital-bg: #ffffff;
+    --orbital-surface: #f9fafb;
+    --orbital-surface-hover: #f3f4f6;
+    --orbital-border: #e5e7eb;
+    --orbital-text: #111827;
+    --orbital-text-muted: #6b7280;
+    --orbital-accent-text: #ffffff;
+  }
+}
+
+/* --- layout ------------------------------------------------------------- */
+
+.orbital-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--orbital-gap);
+}
+
+.orbital-row {
+  display: flex;
+  align-items: center;
+  gap: var(--orbital-gap);
+}
+
+/* --- method chooser ----------------------------------------------------- */
+
+.orbital-methods {
+  display: flex;
+  flex-direction: column;
+  gap: var(--orbital-gap);
+}
+
+.orbital-method {
+  display: flex;
+  align-items: center;
+  gap: var(--orbital-gap);
+  width: 100%;
+  padding: var(--orbital-pad);
+  text-align: left;
+  cursor: pointer;
+  color: var(--orbital-text);
+  background: var(--orbital-surface);
+  border: var(--orbital-border-width) solid var(--orbital-border);
+  border-radius: var(--orbital-radius);
+  transition: background var(--orbital-transition), border-color var(--orbital-transition);
+  font: inherit;
+}
+
+.orbital-method:hover:not(:disabled) {
+  background: var(--orbital-surface-hover);
+  border-color: var(--orbital-accent);
+}
+
+.orbital-method:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.orbital-method__label {
+  font-weight: 600;
+}
+
+.orbital-method__hint {
+  display: block;
+  margin-top: 0.15rem;
+  color: var(--orbital-text-muted);
+  font-size: var(--orbital-text-size-sm);
+  font-weight: 400;
+}
+
+/* Marks the flow the registry recommends for the detected signer. */
+.orbital-method--recommended {
+  border-color: var(--orbital-accent);
+}
+
+.orbital-badge {
+  margin-left: auto;
+  padding: 0.1rem 0.45rem;
+  color: var(--orbital-accent-text);
+  background: var(--orbital-accent);
+  border-radius: var(--orbital-radius-sm);
+  font-size: var(--orbital-text-size-sm);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* --- form --------------------------------------------------------------- */
+
+.orbital-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.orbital-label {
+  color: var(--orbital-text-muted);
+  font-size: var(--orbital-text-size-sm);
+  font-weight: 600;
+}
+
+.orbital-input {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  color: var(--orbital-text);
+  background: var(--orbital-bg);
+  border: var(--orbital-border-width) solid var(--orbital-border);
+  border-radius: var(--orbital-radius-sm);
+  font-family: var(--orbital-font-mono);
+  font-size: var(--orbital-text-size-sm);
+}
+
+.orbital-input:focus-visible {
+  outline: 2px solid var(--orbital-accent);
+  outline-offset: 1px;
+  border-color: var(--orbital-accent);
+}
+
+.orbital-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1rem;
+  cursor: pointer;
+  color: var(--orbital-text);
+  background: var(--orbital-surface);
+  border: var(--orbital-border-width) solid var(--orbital-border);
+  border-radius: var(--orbital-radius-sm);
+  font: inherit;
+  font-weight: 600;
+  transition: background var(--orbital-transition), opacity var(--orbital-transition);
+}
+
+.orbital-btn:hover:not(:disabled) {
+  background: var(--orbital-surface-hover);
+}
+
+.orbital-btn--primary {
+  color: var(--orbital-accent-text);
+  background: var(--orbital-accent);
+  border-color: var(--orbital-accent);
+}
+
+.orbital-btn--primary:hover:not(:disabled) {
+  filter: brightness(1.08);
+  background: var(--orbital-accent);
+}
+
+.orbital-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.orbital-btn--ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--orbital-text-muted);
+  font-weight: 400;
+}
+
+/* --- status ------------------------------------------------------------- */
+
+.orbital-status {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--orbital-text-muted);
+  font-size: var(--orbital-text-size-sm);
+}
+
+.orbital-spinner {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+  border: 2px solid var(--orbital-border);
+  border-top-color: var(--orbital-accent);
+  border-radius: 50%;
+  animation: orbital-spin 0.7s linear infinite;
+}
+
+@keyframes orbital-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* A spinner conveys nothing to a reduced-motion user; the stage text carries
+   the meaning, so the animation is decorative and safe to drop. */
+@media (prefers-reduced-motion: reduce) {
+  .orbital-spinner {
+    animation: none;
+    border-top-color: var(--orbital-border);
+  }
+}
+
+/* --- messages ----------------------------------------------------------- */
+
+.orbital-alert {
+  padding: var(--orbital-pad);
+  border: var(--orbital-border-width) solid;
+  border-radius: var(--orbital-radius-sm);
+  font-size: var(--orbital-text-size-sm);
+  /* Error copy names relays and explains a fix, so it wraps to several lines. */
+  line-height: 1.5;
+}
+
+.orbital-alert--error {
+  color: var(--orbital-danger);
+  background: var(--orbital-danger-bg);
+  border-color: var(--orbital-danger);
+}
+
+.orbital-alert--warning {
+  color: var(--orbital-warning);
+  background: var(--orbital-warning-bg);
+  border-color: var(--orbital-warning);
+}
+
+.orbital-alert__action {
+  display: inline-block;
+  margin-top: 0.5rem;
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+/* --- QR pairing --------------------------------------------------------- */
+
+.orbital-qr {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--orbital-gap);
+  padding: var(--orbital-pad);
+  background: var(--orbital-surface);
+  border-radius: var(--orbital-radius);
+}
+
+/* QR codes need a light quiet zone to scan reliably, regardless of theme. */
+.orbital-qr__code {
+  padding: 0.75rem;
+  background: #ffffff;
+  border-radius: var(--orbital-radius-sm);
+  line-height: 0;
+}
+
+.orbital-qr__code svg,
+.orbital-qr__code img,
+.orbital-qr__code canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 240px;
+}
+
+.orbital-uri {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.5rem;
+  background: var(--orbital-bg);
+  border-radius: var(--orbital-radius-sm);
+}
+
+.orbital-uri__text {
+  flex: 1;
+  overflow: hidden;
+  color: var(--orbital-text-muted);
+  font-family: var(--orbital-font-mono);
+  font-size: var(--orbital-text-size-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* --- connected state ---------------------------------------------------- */
+
+.orbital-identity {
+  display: flex;
+  align-items: center;
+  gap: var(--orbital-gap);
+  padding: var(--orbital-pad);
+  background: var(--orbital-surface);
+  border-radius: var(--orbital-radius);
+}
+
+.orbital-identity__key {
+  color: var(--orbital-text-muted);
+  font-family: var(--orbital-font-mono);
+  font-size: var(--orbital-text-size-sm);
+}
+
+.orbital-identity__method {
+  margin-left: auto;
+  color: var(--orbital-text-muted);
+  font-size: var(--orbital-text-size-sm);
+}
+
+/* Screen-reader-only, for live region announcements. */
+.orbital-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

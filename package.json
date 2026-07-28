@@ -42,10 +42,12 @@
     "./ndk": {
       "types": "./dist/adapters/ndk.d.ts",
       "import": "./dist/adapters/ndk.js"
-    }
+    },
+    "./styles.css": "./dist/styles.css"
   },
   "scripts": {
-    "build": "tsc -p tsconfig.build.json",
+    "build": "tsc -p tsconfig.build.json && npm run build:css",
+    "build:css": "cp src/styles.css dist/styles.css",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",

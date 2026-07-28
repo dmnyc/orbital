@@ -30,6 +30,22 @@ export { ConcurrencyLimiter, DEFAULT_TIMEOUTS, guard, withTimeout } from './asyn
 export type { TimeoutConfig } from './async.js';
 
 export {
+  SIGNERS,
+  explainLocalRelayFailure,
+  findSigner,
+  pairingUnreliable,
+  recommendFlow,
+  requiresStickyClientKey,
+  signersForPlatform,
+} from './registry.js';
+export type {
+  FlowRecommendation,
+  PairingFlow,
+  SignerProfile,
+  SignerQuirk,
+} from './registry.js';
+
+export {
   LocalStorage,
   MemoryStorage,
   SessionStore,
