@@ -1,6 +1,15 @@
-# Orbital
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/orbital-logo-white.svg">
+    <img alt="Orbital" src="assets/orbital-logo-black.svg" width="340">
+  </picture>
+</p>
 
-A Nostr signer client. The satellite (signer) holds the keys; the planet (your app) asks it to sign.
+<p align="center">
+  <em>A Nostr signer client. The satellite holds the keys; the planet asks it to sign.</em>
+</p>
+
+---
 
 One interface over **NIP-46 remote signers**, **NIP-07 extensions**, and **local keys** — so app code never branches on how the user logged in, and signer interop fixes land in one place instead of four.
 
