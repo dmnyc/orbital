@@ -176,3 +176,5 @@ export function useOrbital(config: OrbitalConfig | OrbitalClient): UseOrbitalRet
     },
   };
 }
+
+export { OrbitalConnect } from './OrbitalConnect.js';
