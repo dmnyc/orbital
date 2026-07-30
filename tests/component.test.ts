@@ -17,6 +17,12 @@ function mountConnect(props: Record<string, unknown> = {}) {
   });
 }
 
+/** Shorthand for the first element of findAll, asserting it exists. */
+function first(wrapper: ReturnType<typeof mount>, selector: string) {
+  const els = wrapper.findAll(selector);
+  return els[0]!;
+}
+
 function randomNsecHex(): string {
   return bytesToHex(generateSecretKey());
 }
@@ -39,14 +45,14 @@ describe('<OrbitalConnect>', () => {
     const wrapper = mountConnect({ methods: ['nip07'] });
     const methods = wrapper.findAll('.orbital-method');
     expect(methods).toHaveLength(1);
-    expect(methods[0].text()).toContain('Browser Extension');
+    expect(first(wrapper, '.orbital-method').text()).toContain('Browser Extension');
   });
 
   it('opens the bunker form when Remote Signer is clicked for a bunker signer', async () => {
     const wrapper = mountConnect({ signerHint: 'amber' });
     // Amber's preferred flow is 'bunker', so clicking Remote Signer opens the
     // bunker input rather than the QR view.
-    await wrapper.findAll('.orbital-method')[0].trigger('click');
+    await first(wrapper, ".orbital-method").trigger('click');
     expect(wrapper.find('.orbital-input').exists()).toBe(true);
     expect(wrapper.find('input[placeholder*="bunker"]').exists()).toBe(true);
   });
@@ -54,7 +60,7 @@ describe('<OrbitalConnect>', () => {
   it('opens the QR view when Remote Signer is clicked for a nostrconnect signer', async () => {
     const wrapper = mountConnect({ signerHint: 'aegis' });
     // Aegis's preferred flow is 'nostrconnect', so clicking opens the QR view.
-    await wrapper.findAll('.orbital-method')[0].trigger('click');
+    await first(wrapper, ".orbital-method").trigger('click');
     expect(wrapper.find('.orbital-qr').exists()).toBe(true);
   });
 
@@ -71,7 +77,7 @@ describe('<OrbitalConnect>', () => {
 
   it('returns to the chooser from a sub-view', async () => {
     const wrapper = mountConnect({ signerHint: 'amber' });
-    await wrapper.findAll('.orbital-method')[0].trigger('click');
+    await first(wrapper, ".orbital-method").trigger('click');
     expect(wrapper.find('.orbital-input').exists()).toBe(true);
 
     await wrapper.find('.orbital-btn--ghost').trigger('click');
@@ -81,7 +87,7 @@ describe('<OrbitalConnect>', () => {
   it('shows the nsec form when Private Key is clicked', async () => {
     const wrapper = mountConnect();
     // Third method is nsec.
-    await wrapper.findAll('.orbital-method')[2].trigger('click');
+    await wrapper.findAll(".orbital-method")[2]!.trigger('click');
     expect(wrapper.find('input[type="password"]').exists()).toBe(true);
     expect(wrapper.find('input[placeholder*="nsec"]').exists()).toBe(true);
   });
@@ -119,7 +125,7 @@ describe('<OrbitalConnect>', () => {
       },
     });
 
-    await wrapper.findAll('.orbital-method')[0].trigger('click');
+    await first(wrapper, ".orbital-method").trigger('click');
     expect(wrapper.find('[data-testid="custom-qr"]').exists()).toBe(true);
   });
 });
